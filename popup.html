@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor SEFAZ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Monitor SEFAZ</h1>
+      <span id="lastUpdate">-</span>
+    </header>
+
+    <div id="overallStatus">
+      <div id="statusIndicator">
+        <span id="statusDot"></span>
+        <span id="statusText">Verificando...</span>
+      </div>
+      <div id="statusCounts">
+        <span id="downCount">0 fora do ar</span>
+        <span id="warnCount">0 instavel</span>
+      </div>
+    </div>
+
+    <div id="servicesContainer">
+      <div class="service-section" data-service="nfe">
+        <h2><span class="service-label">NF-e</span> <span class="service-dot"></span></h2>
+        <div class="uf-list"></div>
+      </div>
+      <div class="service-section" data-service="nfce">
+        <h2><span class="service-label">NFC-e</span> <span class="service-dot"></span></h2>
+        <div class="uf-list"></div>
+      </div>
+      <div class="service-section" data-service="cte">
+        <h2><span class="service-label">CT-e</span> <span class="service-dot"></span></h2>
+        <div class="uf-list"></div>
+      </div>
+      <div class="service-section" data-service="mdfe">
+        <h2><span class="service-label">MDF-e</span> <span class="service-dot"></span></h2>
+        <div class="uf-list"></div>
+      </div>
+    </div>
+
+    <div id="loading">Verificando status...</div>
+    <div id="error" class="hidden"></div>
+
+    <footer>
+      <button id="refreshBtn">Atualizar agora</button>
+      <button id="testNotifBtn">Testar Notificacao</button>
+      <a href="#" id="optionsLink" class="options-link">Configuracoes</a>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

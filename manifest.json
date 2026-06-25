@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Monitor SEFAZ",
+  "short_name": "SEFAZ",
+  "version": "2.0.0",
+  "description": "Monitora em tempo real o status dos serviços da SEFAZ (NF-e, NFC-e, CT-e, MDF-e) em todos os estados brasileiros e alerta quando houver instabilidade ou queda.",
+  "default_locale": "pt_BR",
+  "permissions": [
+    "alarms",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://monitor.tecnospeed.com.br/*",
+    "https://api.monitorsefaz.com.br/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Monitor SEFAZ",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

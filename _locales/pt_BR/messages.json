@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "Monitor SEFAZ"
+  },
+  "appDescription": {
+    "message": "Monitora em tempo real o status dos servi\u00E7os da SEFAZ (NF-e, NFC-e, CT-e) em todos os estados brasileiros."
+  },
+  "notificationTitle": {
+    "message": "SEFAZ - Problema Detectado"
+  },
+  "notificationDownMsg": {
+    "message": "estado(s) FORA DO AR:"
+  },
+  "notificationWarnMsg": {
+    "message": "estado(s) INST\u00C1VEL:"
+  }
+}

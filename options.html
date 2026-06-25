@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuracoes - Monitor SEFAZ</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .uf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-top: 10px;
+    }
+    .uf-grid .checkbox-label {
+      font-size: 11px;
+      padding: 3px 6px;
+      gap: 5px;
+    }
+    .uf-grid .checkbox-label input {
+      width: 13px;
+      height: 13px;
+    }
+    .region-group { margin-bottom: 14px; }
+    .region-group h3 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4fc3f7;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .all-actions {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .all-actions button {
+      font-size: 11px;
+      padding: 5px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div id="options-app">
+    <header>
+      <h1>Monitor SEFAZ</h1>
+      <p class="subtitle">Configuracoes</p>
+    </header>
+
+    <section id="service-select">
+      <h2>Servicos para monitorar</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="svc-nfe" checked>
+        NF-e (Nota Fiscal Eletronica)
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="svc-nfce" checked>
+        NFC-e (Nota Fiscal de Consumidor)
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="svc-cte" checked>
+        CT-e (Conhecimento de Transporte)
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="svc-mdfe" checked>
+        MDF-e (Manifesto Eletronico de Documentos Fiscais)
+      </label>
+    </section>
+
+    <section id="uf-select">
+      <h2>Estados para monitorar</h2>
+      <div class="all-actions">
+        <button id="selectAllUfs">Selecionar todos</button>
+        <button id="clearAllUfs">Limpar selecao</button>
+      </div>
+
+      <div class="region-group">
+        <h3>Norte</h3>
+        <div class="uf-grid">
+          <label class="checkbox-label"><input type="checkbox" value="AC"> AC</label>
+          <label class="checkbox-label"><input type="checkbox" value="AM"> AM</label>
+          <label class="checkbox-label"><input type="checkbox" value="AP"> AP</label>
+          <label class="checkbox-label"><input type="checkbox" value="PA"> PA</label>
+          <label class="checkbox-label"><input type="checkbox" value="RO"> RO</label>
+          <label class="checkbox-label"><input type="checkbox" value="RR"> RR</label>
+          <label class="checkbox-label"><input type="checkbox" value="TO"> TO</label>
+        </div>
+      </div>
+
+      <div class="region-group">
+        <h3>Nordeste</h3>
+        <div class="uf-grid">
+          <label class="checkbox-label"><input type="checkbox" value="AL"> AL</label>
+          <label class="checkbox-label"><input type="checkbox" value="BA"> BA</label>
+          <label class="checkbox-label"><input type="checkbox" value="CE"> CE</label>
+          <label class="checkbox-label"><input type="checkbox" value="MA"> MA</label>
+          <label class="checkbox-label"><input type="checkbox" value="PB"> PB</label>
+          <label class="checkbox-label"><input type="checkbox" value="PE"> PE</label>
+          <label class="checkbox-label"><input type="checkbox" value="PI"> PI</label>
+          <label class="checkbox-label"><input type="checkbox" value="RN"> RN</label>
+          <label class="checkbox-label"><input type="checkbox" value="SE"> SE</label>
+        </div>
+      </div>
+
+      <div class="region-group">
+        <h3>Centro-Oeste</h3>
+        <div class="uf-grid">
+          <label class="checkbox-label"><input type="checkbox" value="DF"> DF</label>
+          <label class="checkbox-label"><input type="checkbox" value="GO"> GO</label>
+          <label class="checkbox-label"><input type="checkbox" value="MS"> MS</label>
+          <label class="checkbox-label"><input type="checkbox" value="MT"> MT</label>
+        </div>
+      </div>
+
+      <div class="region-group">
+        <h3>Sudeste</h3>
+        <div class="uf-grid">
+          <label class="checkbox-label"><input type="checkbox" value="ES"> ES</label>
+          <label class="checkbox-label"><input type="checkbox" value="MG"> MG</label>
+          <label class="checkbox-label"><input type="checkbox" value="RJ"> RJ</label>
+          <label class="checkbox-label"><input type="checkbox" value="SP"> SP</label>
+        </div>
+      </div>
+
+      <div class="region-group">
+        <h3>Sul</h3>
+        <div class="uf-grid">
+          <label class="checkbox-label"><input type="checkbox" value="PR"> PR</label>
+          <label class="checkbox-label"><input type="checkbox" value="RS"> RS</label>
+          <label class="checkbox-label"><input type="checkbox" value="SC"> SC</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="interval-select">
+      <h2>Intervalo de verificacao</h2>
+      <label class="radio-label">
+        <input type="radio" name="interval" value="0.5">
+        30 segundos
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="interval" value="1" checked>
+        1 minuto
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="interval" value="2">
+        2 minutos
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="interval" value="5">
+        5 minutos
+      </label>
+      <label class="radio-label">
+        <input type="radio" name="interval" value="10">
+        10 minutos
+      </label>
+    </section>
+
+    <section id="notif-select">
+      <h2>Notificacoes</h2>
+      <label class="checkbox-label">
+        <input type="checkbox" id="notif-enabled" checked>
+        Alertas quando SEFAZ cair ou oscilar
+      </label>
+    </section>
+
+    <section id="info-section">
+      <h2>Fontes de dados</h2>
+      <p class="hint">Os dados sao obtidos em tempo real atraves de APIs:</p>
+      <ul class="hint" style="list-style: disc; padding-left: 20px;">
+        <li><strong>NF-e / NFC-e / CT-e:</strong> monitor.tecnospeed.com.br</li>
+        <li><strong>MDF-e:</strong> monitorsefaz.com.br</li>
+      </ul>
+      <p class="hint">A extensao verifica o status apenas dos estados selecionados a cada ciclo e dispara notificacoes nativas do Windows quando um servico fica fora do ar ou instavel.</p>
+    </section>
+
+    <footer>
+      <button id="saveBtn">Salvar configuracoes</button>
+      <span id="saveStatus" class="hidden"></span>
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
